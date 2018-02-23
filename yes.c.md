@@ -1,0 +1,3 @@
+~/coreutils/src/yes.c
+***
+
