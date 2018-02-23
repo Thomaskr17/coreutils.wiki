@@ -73,4 +73,88 @@ country code, EEEE는 코드셋(codeset)을 지정하는 문자셋(character set
 
 == 3. 로케일을 지원하기 위한 방법 및 작동 원리 ==
 
+로케일을 제대로 지원하는 프로그램을 작성하기 위해서는 setlocale()함수를 이용하여 로케일을 설정하고 확인하여야 한다. setlocale()함수는 헤더 파일 locale.h 에 정의되어 있으며 그 프로토타입은 다음과 같다.
 
+ char *setlocale (int category, const char *locale);
+
+이 함수의 역할은 카테고리 category에 대해 로케일 locale을 설정하고 (물론, 사용 가능한 로케일인 경우), 설정된 로케일값을 리턴하는 것이다. locale 부분에 ""을 넣은 다음과 같은 예는
+
+ setlocale (LC_ALL, "");
+
+적당한 환경변수를 참조하여 로케일을 설정하고 그 값을 리턴한다. 환경변수를 참조하는 우선순위는 위에서 설명한대로 LC_ALL, 그외 카테고리, LANG변수 순이고, 변수값을 알아내면 locale.alias(예를 들어, /usr/share/locale/)를 참조한 후 뒤에서부터 @ . _ 을 단위로 순서대로 잘라가며 사용가능한 로케일을 찾아낸다.
+
+인수 locale 부분에 NULL을 넣은 다음예는 
+
+ locale = setlocale (LC_ALL, NULL);
+
+로케일 값을 변경시키지 않고 단지 카테고리에 관한 현재 로케일값을 알아내고자 하기 위해 그 리턴값을 사용하는 예이다.
+다음은 함수 setlocale()을 사용하여 임시로 로케일로 변경하는 예이다. (glibc manual에 있는 예)
+
+     #include <stddef.h>
+     #include <locale.h>
+     #include <stdlib.h>
+     #include <string.h>
+     
+     void
+     with_other_locale (char *new_locale,
+                        void (*subroutine) (int),
+                        int argument)
+     {
+       char *old_locale, *saved_locale;
+     
+       /* 현재 로케일명을 알아낸다. */
+       old_locale = setlocale (LC_ALL, NULL);
+     
+       /* setlocale()의 재호출 의해 변경될 것을 대비해 로케일 이름을 미리 복사해 둔다. */
+       saved_locale = strdup (old_locale);
+       if (saved_locale == NULL)
+         fatal ("Out of memory");
+     
+       /* 로케일을 변경하고 subroutine을 수행한다. */
+       setlocale (LC_ALL, new_locale);
+       (*subroutine) (argument);
+     
+       /* 원래의 로케일로 복귀한다. */
+       setlocale (LC_ALL, saved_locale);
+       free (saved_locale);
+     }
+
+다음은 로케일을 이용하여 날짜/시간을 출력하는 프로그램의 예이다.
+
+    #include <stdio.h>
+    #include <locale.h>
+    #include <time.h>
+    
+    int main(void) {
+        time_t now;
+        struct tm *l_time;
+        char string[256];
+    
+        /* 환경변수로부터 시간 관련 로케일을 결정한다. */
+        setlocale(LC_TIME, "");
+        
+        /* calendar 시간을 now라는 변수에 저장. 
+         * 그 값은 1970년 1월 1일 이후부터 지금까지의 초단위 시간 */
+        now = time((time_t *)NULL);
+        
+        /* calendar 시간의 다른 유용한 형태를 l_time변수에 저장 */
+        l_time = localtime(&now);
+        
+        /* 우리가 원하는 포맷의 시간 포맷을 string이라는 변수에 저장 */
+        strftime(string, sizeof string, "%c", l_time);
+        
+        /* 출력 */
+        printf("%s\n", string);
+        
+        return 0;
+    }
+
+다음은 위의 파일을 time_test.c라고 저장하고 컴파일하여 c쉘에서 시험하는 
+예이다.
+ % gcc -o time_test time_test.c
+ % setenv LANG ko_KR.eucKR
+ % ./time_test
+ 2000년 01월 12일 수요일 오후 10시 26분 56초
+ % setenv LANG C
+ % ./time_test
+ Wed Jan 12 22:27:22 2000
