@@ -1,5 +1,5 @@
 ~/coreutils/src/yes.c
------
+***
 
 
 1. [[initialize_main]] (&argc, &argv);
