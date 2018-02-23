@@ -1,1 +1,1 @@
-page2
+[src/yes.c](https://github.com/Thomaskr17/coreutils/wiki/yes.c)
