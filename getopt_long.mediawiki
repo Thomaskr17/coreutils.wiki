@@ -2,6 +2,11 @@ getopt_int.h
 -----
 
 <source lang="c">
+enum __ord
+  {
+    REQUIRE_ORDER, PERMUTE, RETURN_IN_ORDER
+  };
+
 struct _getopt_data
 {
   /* These have exactly the same meaning as the corresponding global
