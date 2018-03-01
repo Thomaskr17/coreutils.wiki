@@ -1,0 +1,16 @@
+log.
+
+# git clone https://github.com/Thomaskr17/coreutils.git
+# cd coreutils
+# sudo apt install [[misspelling]]
+# sudo apt install [[autoconf]]
+# sudo apt install [[automake]]
+# sudo apt install [[xz-utils]]
+# sudo apt install [[autopoint]]
+# sudo apt install [[bison]]
+# sudo apt install [[gperf]]
+# ./[[bootstrap]]
+# ./[[configure]]
+# [[make]] check
+# [[make]]
+
