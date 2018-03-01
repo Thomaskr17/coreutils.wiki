@@ -1,0 +1,2 @@
+ref : http://www.www-kr.org/ws4/session/D15/ <br/>
+ref : http://korea.gnu.org/manual/release/gettext/gettext-ko_8.html
