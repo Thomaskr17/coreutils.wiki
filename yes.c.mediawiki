@@ -4,7 +4,7 @@
 # [[initialize_main]] (&argc, &argv);
 # [[set_program_name]] (argv[0]);
 # [[setlocale]]  (LC_ALL, "");
-# [[bindtextdomain]] (PACKAGE, LOCALEDIR);
+# [[bindtextdomain]] ([[PACKAGE]], LOCALEDIR);
 # [[textdomain]] (PACKAGE);
 # [[atexit]] (close_stdout);
 # [[parse_long_options]] (argc, argv, PROGRAM_NAME, PACKAGE_NAME, Version, usage, AUTHORS, (char const *) NULL);
