@@ -2,7 +2,8 @@ closeout.c
 -----
 
 <source lang="c">
-/* Close standard output.  On error, issue a diagnostic and _exit with status 'exit_failure'.
+/* Close standard output.  
+   On error, issue a diagnostic and _exit with status 'exit_failure'.
 
    Also close standard error.  On error, _exit with status 'exit_failure'.
 
