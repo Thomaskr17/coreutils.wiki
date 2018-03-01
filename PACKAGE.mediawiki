@@ -1,0 +1,8 @@
+maint.mk
+-----
+
+ PACKAGE ?= $(shell basename $(PWD))
+
+basename $(pwd) -> 현재 경로의 마지막 폴더명을 리턴한다.
+
+따라서 위 make 용 스크립트 결과는 현재 경로의 이름을 읽고 'PACKAGE' 변수에 저장한다. 
