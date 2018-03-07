@@ -39,3 +39,5 @@ size_t full_rw ( int fd, const void *buf, size_t count )
     return total;
 }
 </source>
+
+[[safe_rw]]
