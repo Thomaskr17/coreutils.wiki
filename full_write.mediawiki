@@ -1,0 +1,41 @@
+~/coreutils/lib/full-write.c
+-----
+/* Repeatedly output the buffer until there is a write error; then fail. */
+
+Write(read) COUNT bytes at BUF to(from) descriptor FD, retrying if interrupted or if a partial write(read) occurs.<br/>
+BUF에서 파일(FD)에 COUNT 바이트수 만큼 쓰고 (읽기)를 한다. 인터럽트되거나 부분 쓰기 (읽기)가 발생하면 다시 시도한다.
+
+Return the number of bytes transferred.<br/>
+전송 된 바이트 수를 반환한다.
+
+When writing, set errno if fewer than COUNT bytes are written.<br/>
+쓰기 작업시, COUNT 바이트수 보다 적게 쓰여진 경우 errno를 설정한다.
+
+When reading, if fewer than COUNT bytes are read, you must examine errno to distinguish failure from EOF (errno == 0).<br/>
+읽을 때 COUNT 바이트수보다 적게 읽히는 경우 errno를 검사하여 EOF (errno == 0)와 오류를 구별해야한다.
+
+
+<source lang="c">
+size_t full_rw ( int fd, const void *buf, size_t count )
+{
+    size_t total = 0;
+    const char *ptr = ( const char * ) buf;
+
+    while ( count > 0) 
+    {
+        size_t n_rw = safe_rw (fd, ptr, count);
+        if ( n_rw == (size_t) - 1 )
+            break;
+        if ( n_rw == 0 )
+        {
+            errno = ZERO_BYTE_TRANSFER_ERRNO;
+            break;
+        }
+        total += n_rw;
+        ptr += n_rw;
+        count -= n_rw;
+    }
+
+    return total;
+}
+</source>
