@@ -27,3 +27,7 @@ size_t safe_rw (int fd, void const *buf, size_t count)
     }
 }
 </source>
+
+[[write]]
+
+[[read]]
