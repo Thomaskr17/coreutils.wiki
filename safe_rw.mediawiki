@@ -28,6 +28,6 @@ size_t safe_rw (int fd, void const *buf, size_t count)
 }
 </source>
 
-[[write]]
+[http://man7.org/linux/man-pages/man2/write.2.html write]
 
-[[read]]
+[http://man7.org/linux/man-pages/man2/read.2.html read]
