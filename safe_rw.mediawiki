@@ -1,0 +1,29 @@
+~/coreutils-8.25/lib/safe-read.c
+-----
+
+Read(write) up to COUNT bytes at BUF from(to) descriptor FD, retrying if interrupted. <br/>
+파일FD 에서 BUF로 또는 반대방향으로 COUNT 바이트수 만큼 까지 읽기 또는 쓰기 작업을 한다, 인터럽트될 경우는 재시도 한다.
+
+Return the actual number of bytes read(written), zero for EOF, or SAFE_READ_ERROR(SAFE_WRITE_ERROR) upon error. <br/>
+실제로 읽기 또는 쓰기한 바이트 수를 리턴하거나, EOF에 대해서는 0, 에러발생시에는 SAFE_READ_ERROR 또는 SAFE_WRITE_ERROR를 리턴한다.
+
+<source lang="c">
+size_t safe_rw (int fd, void const *buf, size_t count)
+{
+    enum { BUGGY_READ_MAXIMUM = INT_MAX & ~8191 };
+
+    for (;;)
+    {
+        ssize_t result = rw (fd, buf, count);
+
+        if (0 <= result>
+            return result;
+        else if (IS_EINTR (errno))
+            continue;
+        else if (errno == EINVAL && BUGGY_READ_MAXIMUM < count)
+            count = BUGGY_READ_MAXIMUM;
+        else
+            return result;
+    }
+}
+</source>
