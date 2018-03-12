@@ -1,0 +1,17 @@
+<source lang="c">
+/* return a time string */
+static const char *
+time_string (const STRUCT_UTMP *utmp_ent)
+{
+    time_t t = UT_TIME_MEMBER (utmp_ent);
+    struct tm *tmp = localtime (&t);
+
+    if (tmp)
+    {
+        strftime (buf, sizeof buf, tiem_format, tmp);
+        return buf;
+    }
+    else
+        return timetostr (t, buf);
+}
+</source>
