@@ -1,7 +1,7 @@
 function
 
 * [[idle_string]]
-* time_string
+* [[time_string]]
 * print_line
 * is_tty_writable
 * print_user
