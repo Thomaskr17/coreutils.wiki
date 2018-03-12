@@ -3,6 +3,7 @@
 static const char *
 time_string (const STRUCT_UTMP *utmp_ent)
 {
+    static char buf[INT_STRLEN_BOUND (intmax_t) + sizeof "-%m-%d %H:%M"];
     time_t t = UT_TIME_MEMBER (utmp_ent);
     struct tm *tmp = localtime (&t);
 
