@@ -1,0 +1,2 @@
+getuid() : returns the real user ID of the calling process.
+geteuid() : returns the effective user ID of the calling process.
