@@ -1,1 +1,1 @@
-[[who.c]], [[yes.c]]
+[[who.c]], [[whoami.c]], [[yes.c]]
