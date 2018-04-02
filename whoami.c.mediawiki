@@ -1,0 +1,5 @@
+uid = [[geteuid]]();
+
+pw = ( uid == NO_UID && errno ? NULL : [[getpwuid]] (uid));
+
+puts (pw->pw_name);
